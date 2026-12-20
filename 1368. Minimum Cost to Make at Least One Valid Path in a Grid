@@ -1,0 +1,30 @@
+class Solution {
+    public int minCost(int[][] g) {
+        int m=g.length,n=g[0].length;
+        int[][] a=new int[m][n];
+        for(int[] x:a)Arrays.fill(x,Integer.MAX_VALUE);
+        Deque<int[]> q=new ArrayDeque<>();
+        q.add(new int[]{0,0,0});
+        a[0][0]=0;
+        int[] diff={0,1,0,-1,0};
+        int[] d={1,3,2,4};
+        while(!q.isEmpty()){
+            int[] x=q.poll();
+            int i=x[0],j=x[1],min=x[2];
+            if(min>a[i][j])continue;
+            for(int k=0;k<4;k++){
+                int ar=i+diff[k],ac=j+diff[k+1];
+                if(ar>=0 && ac>=0 && ar<m && ac<n){
+                    int cost=g[i][j]==d[k]?0:1;
+                    if(cost+min<a[ar][ac]){
+                        a[ar][ac]=min+cost;
+                        if(cost==0)q.addFirst(new int[]{ar,ac,min});
+                        else q.addLast(new int[]{ar,ac,min+1});
+                    }
+                }
+            }
+        }
+        return a[m-1][n-1];
+
+    }
+}
