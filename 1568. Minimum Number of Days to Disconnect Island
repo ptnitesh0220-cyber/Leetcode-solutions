@@ -1,0 +1,40 @@
+class Solution {
+    public void dfs(int[][] grid,int i,int j,int r,int c,boolean[][] vis){
+        vis[i][j]=true;
+        int[] diff={0,1,0,-1,0};
+        for(int k=0;k<4;k++){
+            int ar=i+diff[k],ac=j+diff[k+1];
+            if(ar>=0 && ar<r && ac>=0 && ac<c){
+                if(grid[ar][ac]==1 && !vis[ar][ac])dfs(grid,ar,ac,r,c,vis);
+            }
+        }
+    }
+    public int count(int[][] grid){
+        int m=grid.length,n=grid[0].length;
+        boolean[][] vis=new boolean[m][n];
+        int ans=0;
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==1 && !vis[i][j]){
+                    dfs(grid,i,j,m,n,vis);
+                    ans++;
+                }
+            }
+        }
+        return ans;
+    }
+    public int minDays(int[][] grid){
+        int m=grid.length,n=grid[0].length;
+        if(count(grid)!=1)return 0;
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==1){
+                    grid[i][j]=0;
+                    if(count(grid)!=1)return 1;
+                    grid[i][j]=1;
+                }
+            }
+        }
+        return 2;
+    }
+}
